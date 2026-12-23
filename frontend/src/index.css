@@ -68,3 +68,16 @@ a {
 button {
   font-family: inherit;
 }
+
+:root {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --text: #20243a;
+  --muted: #737890;
+  --primary: #5546e8;
+  --primary-hover: #4537d6;
+  --secondary: #13b8a6;
+  --accent: #ff8066;
+  --border: #e6e8f2;
+  --shadow: 0 10px 30px rgba(32, 36, 58, 0.07);
+}
