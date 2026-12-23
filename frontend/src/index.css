@@ -1,41 +1,24 @@
 :root {
-  --bg: #ffffff;
-  --surface: #f7f8fb;
-  --surface-hover: #eff1f7;
-  --text: #0f172a;
-  --muted: #52607a;
-  --border: #e2e8f0;
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --primary-soft: rgba(79, 70, 229, 0.1);
-  --success: #059669;
-  --success-soft: rgba(5, 150, 105, 0.12);
-  --warning: #d97706;
-  --warning-soft: rgba(217, 119, 6, 0.12);
-  --danger: #dc2626;
-  --danger-soft: rgba(220, 38, 38, 0.12);
+  --bg: #fbf0ee;
+  --surface: #ffffff;
+  --surface-hover: #f7e6e3;
+  --surface-tint: #f5e2df;
+  --text: #3b2420;
+  --muted: #6e4f49;
+  --border: #e6cbc6;
+  --primary: #b76e79;
+  --primary-hover: #a25b66;
+  --primary-soft: rgba(183, 110, 121, 0.14);
+  --secondary: #5a3a31;
+  --secondary-hover: #462c25;
+  --success: #2e7d5b;
+  --success-soft: rgba(46, 125, 91, 0.12);
+  --warning: #b45309;
+  --warning-soft: rgba(180, 83, 9, 0.12);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.1);
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b0f19;
-    --surface: #121826;
-    --surface-hover: #1a2234;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --border: #1e293b;
-    --primary: #6366f1;
-    --primary-hover: #818cf8;
-    --primary-soft: rgba(99, 102, 241, 0.16);
-    --success: #34d399;
-    --success-soft: rgba(52, 211, 153, 0.14);
-    --warning: #fbbf24;
-    --warning-soft: rgba(251, 191, 36, 0.14);
-    --danger: #f87171;
-    --danger-soft: rgba(248, 113, 113, 0.14);
-  }
 }
 
 *,
