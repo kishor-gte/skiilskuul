@@ -81,7 +81,7 @@ function App() {
 
   return (
     <div className="sk-app-shell">
-      {page === 'home' && <Navbar currentPage="home" onNavigate={(next) => navigate(next)} />}
+      {page !== 'home' && <Navbar currentPage="home" onNavigate={(next) => navigate(next)} />}
 
       <main className="main-content">
         {page === 'home' && (
@@ -157,7 +157,7 @@ function App() {
         )}
       </main>
 
-      {page === 'home' && <Footer onNavigate={(next) => navigate(next)} />}
+      {page !== 'home' && <Footer onNavigate={(next) => navigate(next)} />}
     </div>
   );
 }
