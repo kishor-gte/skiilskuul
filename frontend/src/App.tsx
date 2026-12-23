@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Footer } from './components/Footer';
+import { Navbar } from './components/Navbar';
 import { HomePage } from './pages/HomePage';
 import { RegisterPage } from './pages/RegisterPage';
 import { SignInPage } from './pages/SignInPage';
@@ -78,40 +80,8 @@ function App() {
   }
 
   return (
-    <div className="page-shell">
-      <header className="navbar">
-        <div className="navbar-inner">
-          <button type="button" className="brand" onClick={() => navigate('home')}>
-            <span className="brand-mark" aria-hidden="true">
-              S
-            </span>
-            SkillSkuul
-          </button>
-
-          <nav className="nav-links" aria-label="Primary navigation">
-            <button
-              type="button"
-              className={`nav-btn ${page === 'home' ? 'active' : ''}`}
-              onClick={() => navigate('home')}
-            >
-              Home
-            </button>
-            <a className="nav-btn" href="#status" onClick={() => navigate('home')}>
-              Status
-            </a>
-            <button
-              type="button"
-              className={`nav-btn ${page.startsWith('register') ? 'active' : ''}`}
-              onClick={() => navigate('register')}
-            >
-              Register
-            </button>
-            <button type="button" className="btn btn-primary" onClick={() => navigate('signin')}>
-              Sign In
-            </button>
-          </nav>
-        </div>
-      </header>
+    <div className="sk-app-shell">
+      {page === 'home' && <Navbar currentPage="home" onNavigate={(next) => navigate(next)} />}
 
       <main className="main-content">
         {page === 'home' && (
@@ -187,9 +157,7 @@ function App() {
         )}
       </main>
 
-      <footer className="footer">
-        SkillSkuul · Local Development Shell (<span className="mono">localhost:5173</span>)
-      </footer>
+      {page === 'home' && <Footer onNavigate={(next) => navigate(next)} />}
     </div>
   );
 }
