@@ -1,8 +1,15 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
+import { Footer } from './components/Footer';
+import { Navbar } from './components/Navbar';
 import { HomePage } from './pages/HomePage';
-import { RegisterPage } from './pages/RegisterPage';
-import { SignInPage } from './pages/SignInPage';
 import './App.css';
+
+const SignInPage = lazy(() =>
+  import('./pages/SignInPage').then((m) => ({ default: m.SignInPage })),
+);
+const RegisterPage = lazy(() =>
+  import('./pages/RegisterPage').then((m) => ({ default: m.RegisterPage })),
+);
 
 type Page = 'home' | 'signin' | 'register';
 
@@ -35,58 +42,40 @@ function App() {
       window.history.pushState({}, '', nextPath);
     }
     setPage(nextPage);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   return (
-    <div className="page-shell">
-      <header className="navbar">
-        <div className="navbar-inner">
-          <button type="button" className="brand" onClick={() => navigate('home')}>
-            <span className="brand-mark" aria-hidden="true">
-              S
-            </span>
-            SkillSkuul
-          </button>
+    <div className="sk-app-shell">
+      <Navbar currentPage={page} onNavigate={navigate} />
 
-          <nav className="nav-links" aria-label="Primary navigation">
-            <button
-              type="button"
-              className={`nav-btn ${page === 'home' ? 'active' : ''}`}
-              onClick={() => navigate('home')}
-            >
-              Home
-            </button>
-            <a className="nav-btn" href="#status" onClick={() => navigate('home')}>
-              Status
-            </a>
-            <button
-              type="button"
-              className={`nav-btn ${page === 'register' ? 'active' : ''}`}
-              onClick={() => navigate('register')}
-            >
-              Register
-            </button>
-            <button type="button" className="btn btn-primary" onClick={() => navigate('signin')}>
-              Sign In
-            </button>
-          </nav>
-        </div>
-      </header>
-
-      <main className="main-content">
-        {page === 'home' && <HomePage onNavigateSignIn={() => navigate('signin')} />}
-        {page === 'signin' && <SignInPage onBackHome={() => navigate('home')} />}
-        {page === 'register' && (
-          <RegisterPage
-            onBackHome={() => navigate('home')}
+      <main className="sk-main">
+        {page === 'home' && (
+          <HomePage
             onNavigateSignIn={() => navigate('signin')}
+            onNavigateRegister={() => navigate('register')}
           />
+        )}
+        {page === 'signin' && (
+          <div className="sk-auth-wrapper">
+            <Suspense fallback={<div style={{ textAlign: 'center', padding: '40px' }}>Loading...</div>}>
+              <SignInPage onBackHome={() => navigate('home')} />
+            </Suspense>
+          </div>
+        )}
+        {page === 'register' && (
+          <div className="sk-auth-wrapper">
+            <Suspense fallback={<div style={{ textAlign: 'center', padding: '40px' }}>Loading...</div>}>
+              <RegisterPage
+                onBackHome={() => navigate('home')}
+                onNavigateSignIn={() => navigate('signin')}
+              />
+            </Suspense>
+          </div>
         )}
       </main>
 
-      <footer className="footer">
-        SkillSkuul · Local Development Shell (<span className="mono">localhost:5173</span>)
-      </footer>
+      <Footer onNavigate={navigate} />
     </div>
   );
 }
