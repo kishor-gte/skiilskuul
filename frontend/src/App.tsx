@@ -114,7 +114,12 @@ function App() {
       </header>
 
       <main className="main-content">
-        {page === 'home' && <HomePage onNavigateSignIn={() => navigate('signin')} />}
+        {page === 'home' && (
+          <HomePage
+            onNavigateSignIn={() => navigate('signin')}
+            onNavigateRegister={() => navigate('register')}
+          />
+        )}
         {page === 'signin' && (
           <SignInPage
             prefillEmail={prefillLogin?.email ?? ''}
