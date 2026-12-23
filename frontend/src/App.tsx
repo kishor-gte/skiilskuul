@@ -24,6 +24,18 @@ interface AuthUserSession {
 }
 
 function getPageFromPath(pathname: string): Page {
+  if (pathname === '/dashboard/student/settings') return 'dashboard-student';
+  if (pathname.startsWith('/dashboard/student/special-experiences')) return 'dashboard-student';
+  if (pathname === '/dashboard/student/leaderboard') return 'dashboard-student';
+  if (pathname === '/dashboard/student/events') return 'dashboard-student';
+  if (pathname === '/dashboard/student/learning-hub') return 'dashboard-student';
+  if (pathname === '/dashboard/student/talent-passport') return 'dashboard-student';
+  if (pathname === '/dashboard/student/competition-arena') return 'dashboard-student';
+  if (pathname === '/dashboard/student/communities') return 'dashboard-student';
+  if (pathname === '/dashboard/student/messages') return 'dashboard-student';
+  if (pathname === '/dashboard/student/explore') return 'dashboard-student';
+  if (pathname === '/dashboard/student/social-feed') return 'dashboard-student';
+  if (pathname === '/dashboard/student/myprofile') return 'dashboard-student';
   if (pathname === '/dashboard/student') return 'dashboard-student';
   if (pathname === '/dashboard/teacher') return 'dashboard-teacher';
   if (pathname === '/register/student') return 'register-student';
@@ -137,8 +149,35 @@ function App() {
         )}
         {page === 'dashboard-student' && (
           <StudentDashboardPage
-            userName={sessionUser?.name ?? 'Student'}
-            userEmail={sessionUser?.email ?? 'student@skillskuul.local'}
+            userName={sessionUser?.name ?? 'Aasif Khan'}
+            userEmail={sessionUser?.email ?? 'aasif.khan@student.skiilskuul.com'}
+            initialTab={
+              window.location.pathname === '/dashboard/student/myprofile'
+                ? 'My Profile'
+                : window.location.pathname === '/dashboard/student/social-feed'
+                  ? 'Social Feed'
+                  : window.location.pathname === '/dashboard/student/explore'
+                    ? 'Explore'
+                    : window.location.pathname === '/dashboard/student/messages'
+                      ? 'Messages'
+                      : window.location.pathname === '/dashboard/student/communities'
+                        ? 'Communities'
+                        : window.location.pathname === '/dashboard/student/competition-arena'
+                          ? 'Competition Arena'
+                          : window.location.pathname === '/dashboard/student/talent-passport'
+                            ? 'Talent Passport'
+                            : window.location.pathname === '/dashboard/student/learning-hub'
+                              ? 'Learning Hub'
+                              : window.location.pathname === '/dashboard/student/events'
+                                ? 'Events'
+                                : window.location.pathname === '/dashboard/student/leaderboard'
+                                  ? 'Leaderboard'
+                                  : window.location.pathname.startsWith('/dashboard/student/special-experiences')
+                                    ? 'Special Experiences'
+                                    : window.location.pathname === '/dashboard/student/settings'
+                                      ? 'Settings'
+                                      : 'Home'
+            }
             onSignOut={() => {
               setSessionUser(null);
               navigate('home');
