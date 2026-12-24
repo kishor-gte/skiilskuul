@@ -1,7 +1,7 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from "react";
 
-type RegistrationRole = 'STUDENT' | 'TEACHER';
-type RegisterMode = 'SELECT' | RegistrationRole;
+type RegistrationRole = "STUDENT" | "TEACHER";
+type RegisterMode = "SELECT" | RegistrationRole;
 
 interface RegisterPageProps {
   mode: RegisterMode;
@@ -18,7 +18,7 @@ interface RegisterPageProps {
 }
 
 interface PopupState {
-  type: 'error' | 'success';
+  type: "error" | "success";
   title: string;
   message: string;
 }
@@ -35,10 +35,16 @@ function Stepper({
       {steps.map((label, index) => {
         const stepNum = index + 1;
         const status =
-          stepNum < currentStep ? 'completed' : stepNum === currentStep ? 'active' : '';
+          stepNum < currentStep
+            ? "completed"
+            : stepNum === currentStep
+              ? "active"
+              : "";
         return (
           <div key={label} className={`stepper-item ${status}`}>
-            <div className="stepper-circle">{stepNum < currentStep ? '✓' : stepNum}</div>
+            <div className="stepper-circle">
+              {stepNum < currentStep ? "✓" : stepNum}
+            </div>
             <span className="stepper-label">{label}</span>
           </div>
         );
@@ -49,13 +55,33 @@ function Stepper({
 
 function EyeIcon({ open }: { open: boolean }) {
   return open ? (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
       <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
       <line x1="1" y1="1" x2="23" y2="23" />
     </svg>
   ) : (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
       <circle cx="12" cy="12" r="3" />
     </svg>
@@ -74,47 +100,49 @@ export function RegisterPage({
   const [studentStep, setStudentStep] = useState(1);
   const [teacherStep, setTeacherStep] = useState(1);
   const [showStudentPassword, setShowStudentPassword] = useState(false);
-  const [showStudentConfirmPassword, setShowStudentConfirmPassword] = useState(false);
+  const [showStudentConfirmPassword, setShowStudentConfirmPassword] =
+    useState(false);
   const [showTeacherPassword, setShowTeacherPassword] = useState(false);
-  const [showTeacherConfirmPassword, setShowTeacherConfirmPassword] = useState(false);
+  const [showTeacherConfirmPassword, setShowTeacherConfirmPassword] =
+    useState(false);
 
   const [studentForm, setStudentForm] = useState({
-    fullName: '',
-    email: '',
-    mobile: '',
-    dob: '',
-    gender: '',
-    studentClass: '',
-    schoolName: '',
-    educationBoard: '',
-    city: '',
-    state: '',
-    profilePictureName: '',
-    password: '',
-    confirmPassword: '',
+    fullName: "",
+    email: "",
+    mobile: "",
+    dob: "",
+    gender: "",
+    studentClass: "",
+    schoolName: "",
+    educationBoard: "",
+    city: "",
+    state: "",
+    profilePictureName: "",
+    password: "",
+    confirmPassword: "",
     agreeTerms: false,
     confirmStudent: false,
   });
 
   const [teacherForm, setTeacherForm] = useState({
-    fullName: '',
-    officialEmail: '',
-    mobile: '',
-    dob: '',
-    gender: '',
-    schoolName: '',
-    schoolAddress: '',
-    educationBoard: '',
-    city: '',
-    state: '',
-    designation: '',
-    qualification: '',
-    subjectSpecialisation: '',
-    teachingExperience: '',
-    shortBio: '',
-    documentName: '',
-    password: '',
-    confirmPassword: '',
+    fullName: "",
+    officialEmail: "",
+    mobile: "",
+    dob: "",
+    gender: "",
+    schoolName: "",
+    schoolAddress: "",
+    educationBoard: "",
+    city: "",
+    state: "",
+    designation: "",
+    qualification: "",
+    subjectSpecialisation: "",
+    teachingExperience: "",
+    shortBio: "",
+    documentName: "",
+    password: "",
+    confirmPassword: "",
     agreeTerms: false,
   });
 
@@ -141,33 +169,34 @@ export function RegisterPage({
     if (studentStep === 1) {
       if (!isValidName(studentForm.fullName)) {
         setPopup({
-          type: 'error',
-          title: 'Invalid Full Name',
-          message: 'Full Name must be at least 2 letters and contain only alphabets and spaces.',
+          type: "error",
+          title: "Invalid Full Name",
+          message:
+            "Full Name must be at least 2 letters and contain only alphabets and spaces.",
         });
         return;
       }
       if (!isValidEmail(studentForm.email)) {
         setPopup({
-          type: 'error',
-          title: 'Invalid Email Address',
-          message: 'Please enter a valid email address.',
+          type: "error",
+          title: "Invalid Email Address",
+          message: "Please enter a valid email address.",
         });
         return;
       }
       if (!isValidMobile(studentForm.mobile)) {
         setPopup({
-          type: 'error',
-          title: 'Invalid Mobile Number',
-          message: 'Mobile Number must be exactly 10 digits.',
+          type: "error",
+          title: "Invalid Mobile Number",
+          message: "Mobile Number must be exactly 10 digits.",
         });
         return;
       }
       if (!isPastDate(studentForm.dob)) {
         setPopup({
-          type: 'error',
-          title: 'Invalid Date of Birth',
-          message: 'Please select a valid Date of Birth in the past.',
+          type: "error",
+          title: "Invalid Date of Birth",
+          message: "Please select a valid Date of Birth in the past.",
         });
         return;
       }
@@ -181,9 +210,10 @@ export function RegisterPage({
         studentForm.state.trim().length < 2
       ) {
         setPopup({
-          type: 'error',
-          title: 'Incomplete Academic Details',
-          message: 'Please fill in Class, School Name (min 3 chars), Education Board, City, and State.',
+          type: "error",
+          title: "Incomplete Academic Details",
+          message:
+            "Please fill in Class, School Name (min 3 chars), Education Board, City, and State.",
         });
         return;
       }
@@ -195,32 +225,33 @@ export function RegisterPage({
     event.preventDefault();
     if (studentForm.password.length < 8) {
       setPopup({
-        type: 'error',
-        title: 'Weak Password',
-        message: 'Password must be at least 8 characters long.',
+        type: "error",
+        title: "Weak Password",
+        message: "Password must be at least 8 characters long.",
       });
       return;
     }
     if (studentForm.password !== studentForm.confirmPassword) {
       setPopup({
-        type: 'error',
-        title: 'Password Mismatch',
-        message: 'Password and Confirm Password do not match.',
+        type: "error",
+        title: "Password Mismatch",
+        message: "Password and Confirm Password do not match.",
       });
       return;
     }
     if (!studentForm.agreeTerms || !studentForm.confirmStudent) {
       setPopup({
-        type: 'error',
-        title: 'Confirmation Required',
-        message: 'Please accept the Terms & Conditions and confirm your student status.',
+        type: "error",
+        title: "Confirmation Required",
+        message:
+          "Please accept the Terms & Conditions and confirm your student status.",
       });
       return;
     }
 
     setPopup({
-      type: 'success',
-      title: 'Student Account Created',
+      type: "success",
+      title: "Student Account Created",
       message: `STUDENT registration submitted for ${studentForm.fullName.trim()} (${studentForm.email.trim()}).`,
     });
   }
@@ -234,9 +265,10 @@ export function RegisterPage({
         !teacherForm.dob
       ) {
         setPopup({
-          type: 'error',
-          title: 'Incomplete Personal Details',
-          message: 'Please enter a valid Full Name, Official Email, 10-digit Mobile Number, and Date of Birth.',
+          type: "error",
+          title: "Incomplete Personal Details",
+          message:
+            "Please enter a valid Full Name, Official Email, 10-digit Mobile Number, and Date of Birth.",
         });
         return;
       }
@@ -254,9 +286,10 @@ export function RegisterPage({
         !teacherForm.teachingExperience
       ) {
         setPopup({
-          type: 'error',
-          title: 'Incomplete Professional Details',
-          message: 'Please complete all required School & Role and Professional Details fields.',
+          type: "error",
+          title: "Incomplete Professional Details",
+          message:
+            "Please complete all required School & Role and Professional Details fields.",
         });
         return;
       }
@@ -268,40 +301,42 @@ export function RegisterPage({
     event.preventDefault();
     if (!teacherForm.documentName) {
       setPopup({
-        type: 'error',
-        title: 'Document Required',
-        message: 'Please upload your Teacher ID, School ID, or Appointment Letter.',
+        type: "error",
+        title: "Document Required",
+        message:
+          "Please upload your Teacher ID, School ID, or Appointment Letter.",
       });
       return;
     }
     if (teacherForm.password.length < 8) {
       setPopup({
-        type: 'error',
-        title: 'Weak Password',
-        message: 'Password must be at least 8 characters long.',
+        type: "error",
+        title: "Weak Password",
+        message: "Password must be at least 8 characters long.",
       });
       return;
     }
     if (teacherForm.password !== teacherForm.confirmPassword) {
       setPopup({
-        type: 'error',
-        title: 'Password Mismatch',
-        message: 'Password and Confirm Password do not match.',
+        type: "error",
+        title: "Password Mismatch",
+        message: "Password and Confirm Password do not match.",
       });
       return;
     }
     if (!teacherForm.agreeTerms) {
       setPopup({
-        type: 'error',
-        title: 'Terms Required',
-        message: 'Please accept the Terms & Conditions and teacher verification.',
+        type: "error",
+        title: "Terms Required",
+        message:
+          "Please accept the Terms & Conditions and teacher verification.",
       });
       return;
     }
 
     setPopup({
-      type: 'success',
-      title: 'Teacher Account Created',
+      type: "success",
+      title: "Teacher Account Created",
       message: `TEACHER registration submitted for ${teacherForm.fullName.trim()} (${teacherForm.officialEmail.trim()}).`,
     });
   }
@@ -318,18 +353,24 @@ export function RegisterPage({
         >
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
             <div className={`modal-icon ${popup.type}`} aria-hidden="true">
-              {popup.type === 'success' ? '✓' : '!'}
+              {popup.type === "success" ? "✓" : "!"}
             </div>
             <h3 id="reg-modal-title">{popup.title}</h3>
             <p>{popup.message}</p>
-            <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center' }}>
-              {popup.type === 'success' ? (
+            <div
+              style={{
+                display: "flex",
+                gap: "0.75rem",
+                justifyContent: "center",
+              }}
+            >
+              {popup.type === "success" ? (
                 <>
                   <button
                     type="button"
                     className="btn btn-primary"
                     onClick={() => {
-                      const isTeacher = mode === 'TEACHER';
+                      const isTeacher = mode === "TEACHER";
                       setPopup(null);
                       onRegisterSuccess({
                         name: isTeacher
@@ -338,8 +379,10 @@ export function RegisterPage({
                         email: isTeacher
                           ? teacherForm.officialEmail.trim()
                           : studentForm.email.trim(),
-                        password: isTeacher ? teacherForm.password : studentForm.password,
-                        role: isTeacher ? 'TEACHER' : 'STUDENT',
+                        password: isTeacher
+                          ? teacherForm.password
+                          : studentForm.password,
+                        role: isTeacher ? "TEACHER" : "STUDENT",
                       });
                     }}
                   >
@@ -359,7 +402,11 @@ export function RegisterPage({
                   </button>
                 </>
               ) : (
-                <button type="button" className="btn btn-primary" onClick={() => setPopup(null)}>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => setPopup(null)}
+                >
                   OK, Got it
                 </button>
               )}
@@ -369,29 +416,34 @@ export function RegisterPage({
       )}
 
       {/* Role Selection View (/register) */}
-      {mode === 'SELECT' && (
+      {mode === "SELECT" && (
         <>
           <div className="register-header">
             <h1>Join SkillSkuul</h1>
             <p>
-              Choose your account type to get started with the right learning &amp; mentoring tools.
+              Choose your account type to get started with the right learning
+              &amp; mentoring tools.
             </p>
           </div>
 
-          <div className="role-grid" role="group" aria-label="Registration type selection">
+          <div
+            className="role-grid"
+            role="group"
+            aria-label="Registration type selection"
+          >
             <div
               className="role-card"
               onClick={() => {
                 setStudentStep(1);
-                onSelectRole('STUDENT');
+                onSelectRole("STUDENT");
               }}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
+                if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
                   setStudentStep(1);
-                  onSelectRole('STUDENT');
+                  onSelectRole("STUDENT");
                 }
               }}
             >
@@ -401,8 +453,8 @@ export function RegisterPage({
                 </div>
                 <h2>Student Registration</h2>
                 <p>
-                  Join Skiilskuul to learn, participate in competitions, connect with students and
-                  showcase your talent.
+                  Join Skiilskuul to learn, participate in competitions, connect
+                  with students and showcase your talent.
                 </p>
               </div>
               <button
@@ -411,7 +463,7 @@ export function RegisterPage({
                 onClick={(e) => {
                   e.stopPropagation();
                   setStudentStep(1);
-                  onSelectRole('STUDENT');
+                  onSelectRole("STUDENT");
                 }}
               >
                 Register as Student
@@ -422,15 +474,15 @@ export function RegisterPage({
               className="role-card"
               onClick={() => {
                 setTeacherStep(1);
-                onSelectRole('TEACHER');
+                onSelectRole("TEACHER");
               }}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
+                if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
                   setTeacherStep(1);
-                  onSelectRole('TEACHER');
+                  onSelectRole("TEACHER");
                 }
               }}
             >
@@ -440,8 +492,8 @@ export function RegisterPage({
                 </div>
                 <h2>Teacher Registration</h2>
                 <p>
-                  Join Skiilskuul to guide students, share learning resources, manage activities and
-                  mentor student communities.
+                  Join Skiilskuul to guide students, share learning resources,
+                  manage activities and mentor student communities.
                 </p>
               </div>
               <button
@@ -450,7 +502,7 @@ export function RegisterPage({
                 onClick={(e) => {
                   e.stopPropagation();
                   setTeacherStep(1);
-                  onSelectRole('TEACHER');
+                  onSelectRole("TEACHER");
                 }}
               >
                 Register as Teacher
@@ -458,17 +510,23 @@ export function RegisterPage({
             </div>
           </div>
 
-          <div style={{ textAlign: 'center', color: 'var(--muted)', fontSize: '0.95rem' }}>
-            Already have an account?{' '}
+          <div
+            style={{
+              textAlign: "center",
+              color: "var(--muted)",
+              fontSize: "0.95rem",
+            }}
+          >
+            Already have an account?{" "}
             <button
               type="button"
               className="nav-btn"
-              style={{ color: 'var(--primary)', fontWeight: 600 }}
+              style={{ color: "var(--primary)", fontWeight: 600 }}
               onClick={onNavigateSignIn}
             >
               Login
             </button>
-            {' · '}
+            {" · "}
             <button type="button" className="nav-btn" onClick={onBackHome}>
               ← Back to Home
             </button>
@@ -477,32 +535,48 @@ export function RegisterPage({
       )}
 
       {/* Student Registration 3-Step Wizard (/register/student) */}
-      {mode === 'STUDENT' && (
+      {mode === "STUDENT" && (
         <div className="reg-form-card">
           <div className="reg-form-top">
             <div>
-              <h1 style={{ margin: 0, fontSize: '1.6rem' }}>Student Registration</h1>
-              <p style={{ margin: '0.25rem 0 0', color: 'var(--muted)', fontSize: '0.92rem' }}>
+              <h1 style={{ margin: 0, fontSize: "1.6rem" }}>
+                Student Registration
+              </h1>
+              <p
+                style={{
+                  margin: "0.25rem 0 0",
+                  color: "var(--muted)",
+                  fontSize: "0.92rem",
+                }}
+              >
                 Create your SkillSkuul student account
               </p>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <div
+              style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}
+            >
               <span className="role-badge">🎓 Role: STUDENT</span>
-              <button type="button" className="btn btn-secondary" onClick={onBackToSelect}>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={onBackToSelect}
+              >
                 ← Back
               </button>
             </div>
           </div>
 
           <Stepper
-            steps={['Personal Details', 'Academic Details', 'Create Account']}
+            steps={["Personal Details", "Academic Details", "Create Account"]}
             currentStep={studentStep}
           />
 
           <form onSubmit={handleStudentSubmit}>
             {studentStep === 1 && (
               <>
-                <div className="form-section-title">👤 Personal Information</div>
+                <div className="form-section-title">
+                  👤 Personal Information
+                </div>
                 <div className="form-grid-2">
                   <div className="field">
                     <label htmlFor="st-fullname">Full Name *</label>
@@ -511,7 +585,12 @@ export function RegisterPage({
                       type="text"
                       placeholder="Enter your full name"
                       value={studentForm.fullName}
-                      onChange={(e) => setStudentForm({ ...studentForm, fullName: e.target.value })}
+                      onChange={(e) =>
+                        setStudentForm({
+                          ...studentForm,
+                          fullName: e.target.value,
+                        })
+                      }
                       required
                     />
                   </div>
@@ -523,7 +602,12 @@ export function RegisterPage({
                       type="email"
                       placeholder="Enter your email address"
                       value={studentForm.email}
-                      onChange={(e) => setStudentForm({ ...studentForm, email: e.target.value })}
+                      onChange={(e) =>
+                        setStudentForm({
+                          ...studentForm,
+                          email: e.target.value,
+                        })
+                      }
                       required
                     />
                   </div>
@@ -540,7 +624,9 @@ export function RegisterPage({
                       onChange={(e) =>
                         setStudentForm({
                           ...studentForm,
-                          mobile: e.target.value.replace(/\D/g, '').slice(0, 10),
+                          mobile: e.target.value
+                            .replace(/\D/g, "")
+                            .slice(0, 10),
                         })
                       }
                       required
@@ -553,7 +639,9 @@ export function RegisterPage({
                       id="st-dob"
                       type="date"
                       value={studentForm.dob}
-                      onChange={(e) => setStudentForm({ ...studentForm, dob: e.target.value })}
+                      onChange={(e) =>
+                        setStudentForm({ ...studentForm, dob: e.target.value })
+                      }
                       required
                     />
                   </div>
@@ -563,18 +651,32 @@ export function RegisterPage({
                     <select
                       id="st-gender"
                       value={studentForm.gender}
-                      onChange={(e) => setStudentForm({ ...studentForm, gender: e.target.value })}
+                      onChange={(e) =>
+                        setStudentForm({
+                          ...studentForm,
+                          gender: e.target.value,
+                        })
+                      }
                     >
                       <option value="">Select gender</option>
                       <option value="Female">Female</option>
                       <option value="Male">Male</option>
                       <option value="Non-binary">Non-binary</option>
-                      <option value="Prefer not to say">Prefer not to say</option>
+                      <option value="Prefer not to say">
+                        Prefer not to say
+                      </option>
                     </select>
                   </div>
                 </div>
-                <div className="step-actions" style={{ justifyContent: 'flex-end' }}>
-                  <button type="button" className="btn-cocoa" onClick={handleStudentNext}>
+                <div
+                  className="step-actions"
+                  style={{ justifyContent: "flex-end" }}
+                >
+                  <button
+                    type="button"
+                    className="btn-cocoa"
+                    onClick={handleStudentNext}
+                  >
                     Next: Academic Details →
                   </button>
                 </div>
@@ -583,7 +685,9 @@ export function RegisterPage({
 
             {studentStep === 2 && (
               <>
-                <div className="form-section-title">🎓 Academic Information</div>
+                <div className="form-section-title">
+                  🎓 Academic Information
+                </div>
                 <div className="form-grid-2">
                   <div className="field">
                     <label htmlFor="st-class">Class *</label>
@@ -591,11 +695,16 @@ export function RegisterPage({
                       id="st-class"
                       value={studentForm.studentClass}
                       onChange={(e) =>
-                        setStudentForm({ ...studentForm, studentClass: e.target.value })
+                        setStudentForm({
+                          ...studentForm,
+                          studentClass: e.target.value,
+                        })
                       }
                       required
                     >
-                      <option value="">Select class (9th / 10th / 11th / 12th)</option>
+                      <option value="">
+                        Select class (9th / 10th / 11th / 12th)
+                      </option>
                       <option value="9th">Class 9th</option>
                       <option value="10th">Class 10th</option>
                       <option value="11th">Class 11th</option>
@@ -611,7 +720,10 @@ export function RegisterPage({
                       placeholder="Search or enter your school"
                       value={studentForm.schoolName}
                       onChange={(e) =>
-                        setStudentForm({ ...studentForm, schoolName: e.target.value })
+                        setStudentForm({
+                          ...studentForm,
+                          schoolName: e.target.value,
+                        })
                       }
                       required
                     />
@@ -623,7 +735,10 @@ export function RegisterPage({
                       id="st-board"
                       value={studentForm.educationBoard}
                       onChange={(e) =>
-                        setStudentForm({ ...studentForm, educationBoard: e.target.value })
+                        setStudentForm({
+                          ...studentForm,
+                          educationBoard: e.target.value,
+                        })
                       }
                       required
                     >
@@ -643,7 +758,9 @@ export function RegisterPage({
                       type="text"
                       placeholder="Enter city"
                       value={studentForm.city}
-                      onChange={(e) => setStudentForm({ ...studentForm, city: e.target.value })}
+                      onChange={(e) =>
+                        setStudentForm({ ...studentForm, city: e.target.value })
+                      }
                       required
                     />
                   </div>
@@ -655,7 +772,12 @@ export function RegisterPage({
                       type="text"
                       placeholder="Enter state"
                       value={studentForm.state}
-                      onChange={(e) => setStudentForm({ ...studentForm, state: e.target.value })}
+                      onChange={(e) =>
+                        setStudentForm({
+                          ...studentForm,
+                          state: e.target.value,
+                        })
+                      }
                       required
                     />
                   </div>
@@ -665,16 +787,16 @@ export function RegisterPage({
                     <label className="upload-box" htmlFor="st-pic">
                       {studentForm.profilePictureName
                         ? `Selected: ${studentForm.profilePictureName}`
-                        : 'Click to upload JPG, PNG (Max 2 MB)'}
+                        : "Click to upload JPG, PNG (Max 2 MB)"}
                       <input
                         id="st-pic"
                         type="file"
                         accept="image/png,image/jpeg"
-                        style={{ display: 'none' }}
+                        style={{ display: "none" }}
                         onChange={(e) =>
                           setStudentForm({
                             ...studentForm,
-                            profilePictureName: e.target.files?.[0]?.name ?? '',
+                            profilePictureName: e.target.files?.[0]?.name ?? "",
                           })
                         }
                       />
@@ -689,7 +811,11 @@ export function RegisterPage({
                   >
                     ← Previous
                   </button>
-                  <button type="button" className="btn-cocoa" onClick={handleStudentNext}>
+                  <button
+                    type="button"
+                    className="btn-cocoa"
+                    onClick={handleStudentNext}
+                  >
                     Next: Create Account →
                   </button>
                 </div>
@@ -705,19 +831,26 @@ export function RegisterPage({
                     <div className="input-with-icon">
                       <input
                         id="st-password"
-                        type={showStudentPassword ? 'text' : 'password'}
-                        style={{ paddingLeft: '0.8rem' }}
+                        type={showStudentPassword ? "text" : "password"}
+                        style={{ paddingLeft: "0.8rem" }}
                         placeholder="Minimum 8 characters"
                         value={studentForm.password}
                         onChange={(e) =>
-                          setStudentForm({ ...studentForm, password: e.target.value })
+                          setStudentForm({
+                            ...studentForm,
+                            password: e.target.value,
+                          })
                         }
                         required
                       />
                       <button
                         type="button"
                         className="input-icon-right"
-                        aria-label={showStudentPassword ? 'Hide password' : 'Show password'}
+                        aria-label={
+                          showStudentPassword
+                            ? "Hide password"
+                            : "Show password"
+                        }
                         onClick={() => setShowStudentPassword((prev) => !prev)}
                       >
                         <EyeIcon open={showStudentPassword} />
@@ -726,16 +859,21 @@ export function RegisterPage({
                   </div>
 
                   <div className="field">
-                    <label htmlFor="st-confirm-password">Confirm Password *</label>
+                    <label htmlFor="st-confirm-password">
+                      Confirm Password *
+                    </label>
                     <div className="input-with-icon">
                       <input
                         id="st-confirm-password"
-                        type={showStudentConfirmPassword ? 'text' : 'password'}
-                        style={{ paddingLeft: '0.8rem' }}
+                        type={showStudentConfirmPassword ? "text" : "password"}
+                        style={{ paddingLeft: "0.8rem" }}
                         placeholder="Re-enter password"
                         value={studentForm.confirmPassword}
                         onChange={(e) =>
-                          setStudentForm({ ...studentForm, confirmPassword: e.target.value })
+                          setStudentForm({
+                            ...studentForm,
+                            confirmPassword: e.target.value,
+                          })
                         }
                         required
                       />
@@ -743,9 +881,13 @@ export function RegisterPage({
                         type="button"
                         className="input-icon-right"
                         aria-label={
-                          showStudentConfirmPassword ? 'Hide confirm password' : 'Show confirm password'
+                          showStudentConfirmPassword
+                            ? "Hide confirm password"
+                            : "Show confirm password"
                         }
-                        onClick={() => setShowStudentConfirmPassword((prev) => !prev)}
+                        onClick={() =>
+                          setShowStudentConfirmPassword((prev) => !prev)
+                        }
                       >
                         <EyeIcon open={showStudentConfirmPassword} />
                       </button>
@@ -758,11 +900,16 @@ export function RegisterPage({
                     type="checkbox"
                     checked={studentForm.agreeTerms}
                     onChange={(e) =>
-                      setStudentForm({ ...studentForm, agreeTerms: e.target.checked })
+                      setStudentForm({
+                        ...studentForm,
+                        agreeTerms: e.target.checked,
+                      })
                     }
                     required
                   />
-                  <span>I agree to the Terms &amp; Conditions and Privacy Policy. *</span>
+                  <span>
+                    I agree to the Terms &amp; Conditions and Privacy Policy. *
+                  </span>
                 </label>
 
                 <label className="checkbox-row">
@@ -770,13 +917,16 @@ export function RegisterPage({
                     type="checkbox"
                     checked={studentForm.confirmStudent}
                     onChange={(e) =>
-                      setStudentForm({ ...studentForm, confirmStudent: e.target.checked })
+                      setStudentForm({
+                        ...studentForm,
+                        confirmStudent: e.target.checked,
+                      })
                     }
                     required
                   />
                   <span>
-                    I confirm that I am a student of Class 9th – 12th and the information provided is
-                    correct. *
+                    I confirm that I am a student of Class 9th – 12th and the
+                    information provided is correct. *
                   </span>
                 </label>
 
@@ -789,19 +939,25 @@ export function RegisterPage({
                     ← Previous
                   </button>
                   <button type="submit" className="btn-cocoa">
-                    Create Student Account →
+                    Create Student Account fast
                   </button>
                 </div>
               </>
             )}
           </form>
 
-          <div style={{ marginTop: '1.25rem', textAlign: 'center', fontSize: '0.92rem' }}>
-            Already have an account?{' '}
+          <div
+            style={{
+              marginTop: "1.25rem",
+              textAlign: "center",
+              fontSize: "0.92rem",
+            }}
+          >
+            Already have an account?{" "}
             <button
               type="button"
               className="nav-btn"
-              style={{ color: 'var(--primary)', fontWeight: 600 }}
+              style={{ color: "var(--primary)", fontWeight: 600 }}
               onClick={onNavigateSignIn}
             >
               Login
@@ -811,32 +967,52 @@ export function RegisterPage({
       )}
 
       {/* Teacher Registration 3-Step Wizard (/register/teacher) */}
-      {mode === 'TEACHER' && (
+      {mode === "TEACHER" && (
         <div className="reg-form-card">
           <div className="reg-form-top">
             <div>
-              <h1 style={{ margin: 0, fontSize: '1.6rem' }}>Teacher Registration</h1>
-              <p style={{ margin: '0.25rem 0 0', color: 'var(--muted)', fontSize: '0.92rem' }}>
+              <h1 style={{ margin: 0, fontSize: "1.6rem" }}>
+                Teacher Registration
+              </h1>
+              <p
+                style={{
+                  margin: "0.25rem 0 0",
+                  color: "var(--muted)",
+                  fontSize: "0.92rem",
+                }}
+              >
                 Create your SkillSkuul teacher account
               </p>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <div
+              style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}
+            >
               <span className="role-badge">📖 Role: TEACHER</span>
-              <button type="button" className="btn btn-secondary" onClick={onBackToSelect}>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={onBackToSelect}
+              >
                 ← Back
               </button>
             </div>
           </div>
 
           <Stepper
-            steps={['Personal Details', 'Professional Details', 'Account & Verification']}
+            steps={[
+              "Personal Details",
+              "Professional Details",
+              "Account & Verification",
+            ]}
             currentStep={teacherStep}
           />
 
           <form onSubmit={handleTeacherSubmit}>
             {teacherStep === 1 && (
               <>
-                <div className="form-section-title">👤 Personal Information</div>
+                <div className="form-section-title">
+                  👤 Personal Information
+                </div>
                 <div className="form-grid-2">
                   <div className="field">
                     <label htmlFor="tr-fullname">Full Name *</label>
@@ -845,7 +1021,12 @@ export function RegisterPage({
                       type="text"
                       placeholder="Enter your full name"
                       value={teacherForm.fullName}
-                      onChange={(e) => setTeacherForm({ ...teacherForm, fullName: e.target.value })}
+                      onChange={(e) =>
+                        setTeacherForm({
+                          ...teacherForm,
+                          fullName: e.target.value,
+                        })
+                      }
                       required
                     />
                   </div>
@@ -858,7 +1039,10 @@ export function RegisterPage({
                       placeholder="Enter your official email"
                       value={teacherForm.officialEmail}
                       onChange={(e) =>
-                        setTeacherForm({ ...teacherForm, officialEmail: e.target.value })
+                        setTeacherForm({
+                          ...teacherForm,
+                          officialEmail: e.target.value,
+                        })
                       }
                       required
                     />
@@ -876,7 +1060,9 @@ export function RegisterPage({
                       onChange={(e) =>
                         setTeacherForm({
                           ...teacherForm,
-                          mobile: e.target.value.replace(/\D/g, '').slice(0, 10),
+                          mobile: e.target.value
+                            .replace(/\D/g, "")
+                            .slice(0, 10),
                         })
                       }
                       required
@@ -889,7 +1075,9 @@ export function RegisterPage({
                       id="tr-dob"
                       type="date"
                       value={teacherForm.dob}
-                      onChange={(e) => setTeacherForm({ ...teacherForm, dob: e.target.value })}
+                      onChange={(e) =>
+                        setTeacherForm({ ...teacherForm, dob: e.target.value })
+                      }
                       required
                     />
                   </div>
@@ -899,18 +1087,32 @@ export function RegisterPage({
                     <select
                       id="tr-gender"
                       value={teacherForm.gender}
-                      onChange={(e) => setTeacherForm({ ...teacherForm, gender: e.target.value })}
+                      onChange={(e) =>
+                        setTeacherForm({
+                          ...teacherForm,
+                          gender: e.target.value,
+                        })
+                      }
                     >
                       <option value="">Select gender</option>
                       <option value="Female">Female</option>
                       <option value="Male">Male</option>
                       <option value="Non-binary">Non-binary</option>
-                      <option value="Prefer not to say">Prefer not to say</option>
+                      <option value="Prefer not to say">
+                        Prefer not to say
+                      </option>
                     </select>
                   </div>
                 </div>
-                <div className="step-actions" style={{ justifyContent: 'flex-end' }}>
-                  <button type="button" className="btn-cocoa" onClick={handleTeacherNext}>
+                <div
+                  className="step-actions"
+                  style={{ justifyContent: "flex-end" }}
+                >
+                  <button
+                    type="button"
+                    className="btn-cocoa"
+                    onClick={handleTeacherNext}
+                  >
                     Next: Professional Details →
                   </button>
                 </div>
@@ -919,7 +1121,9 @@ export function RegisterPage({
 
             {teacherStep === 2 && (
               <>
-                <div className="form-section-title">🏫 School &amp; Role Information</div>
+                <div className="form-section-title">
+                  🏫 School &amp; Role Information
+                </div>
                 <div className="form-grid-2">
                   <div className="field">
                     <label htmlFor="tr-school">School Name *</label>
@@ -929,7 +1133,10 @@ export function RegisterPage({
                       placeholder="Search or enter your school"
                       value={teacherForm.schoolName}
                       onChange={(e) =>
-                        setTeacherForm({ ...teacherForm, schoolName: e.target.value })
+                        setTeacherForm({
+                          ...teacherForm,
+                          schoolName: e.target.value,
+                        })
                       }
                       required
                     />
@@ -941,16 +1148,23 @@ export function RegisterPage({
                       id="tr-designation"
                       value={teacherForm.designation}
                       onChange={(e) =>
-                        setTeacherForm({ ...teacherForm, designation: e.target.value })
+                        setTeacherForm({
+                          ...teacherForm,
+                          designation: e.target.value,
+                        })
                       }
                       required
                     >
                       <option value="">Select designation</option>
                       <option value="PRT">Primary Teacher (PRT)</option>
-                      <option value="TGT">Trained Graduate Teacher (TGT)</option>
+                      <option value="TGT">
+                        Trained Graduate Teacher (TGT)
+                      </option>
                       <option value="PGT">Post Graduate Teacher (PGT)</option>
                       <option value="HOD">Head of Department (HOD)</option>
-                      <option value="Principal">Principal / Vice Principal</option>
+                      <option value="Principal">
+                        Principal / Vice Principal
+                      </option>
                       <option value="Mentor">Activity / Club Mentor</option>
                     </select>
                   </div>
@@ -963,7 +1177,10 @@ export function RegisterPage({
                       placeholder="Enter school address"
                       value={teacherForm.schoolAddress}
                       onChange={(e) =>
-                        setTeacherForm({ ...teacherForm, schoolAddress: e.target.value })
+                        setTeacherForm({
+                          ...teacherForm,
+                          schoolAddress: e.target.value,
+                        })
                       }
                       required
                     />
@@ -975,7 +1192,10 @@ export function RegisterPage({
                       id="tr-board"
                       value={teacherForm.educationBoard}
                       onChange={(e) =>
-                        setTeacherForm({ ...teacherForm, educationBoard: e.target.value })
+                        setTeacherForm({
+                          ...teacherForm,
+                          educationBoard: e.target.value,
+                        })
                       }
                       required
                     >
@@ -995,7 +1215,9 @@ export function RegisterPage({
                       type="text"
                       placeholder="Enter city"
                       value={teacherForm.city}
-                      onChange={(e) => setTeacherForm({ ...teacherForm, city: e.target.value })}
+                      onChange={(e) =>
+                        setTeacherForm({ ...teacherForm, city: e.target.value })
+                      }
                       required
                     />
                   </div>
@@ -1007,29 +1229,45 @@ export function RegisterPage({
                       type="text"
                       placeholder="Enter state"
                       value={teacherForm.state}
-                      onChange={(e) => setTeacherForm({ ...teacherForm, state: e.target.value })}
+                      onChange={(e) =>
+                        setTeacherForm({
+                          ...teacherForm,
+                          state: e.target.value,
+                        })
+                      }
                       required
                     />
                   </div>
                 </div>
 
-                <div className="form-section-title">💼 Professional Details</div>
+                <div className="form-section-title">
+                  💼 Professional Details
+                </div>
                 <div className="form-grid-2">
                   <div className="field">
-                    <label htmlFor="tr-qualification">Highest Qualification *</label>
+                    <label htmlFor="tr-qualification">
+                      Highest Qualification *
+                    </label>
                     <select
                       id="tr-qualification"
                       value={teacherForm.qualification}
                       onChange={(e) =>
-                        setTeacherForm({ ...teacherForm, qualification: e.target.value })
+                        setTeacherForm({
+                          ...teacherForm,
+                          qualification: e.target.value,
+                        })
                       }
                       required
                     >
                       <option value="">Select highest qualification</option>
                       <option value="B.Ed">B.Ed</option>
                       <option value="M.Ed">M.Ed</option>
-                      <option value="B.Sc / B.A / B.Com">B.Sc / B.A / B.Com</option>
-                      <option value="M.Sc / M.A / M.Com">M.Sc / M.A / M.Com</option>
+                      <option value="B.Sc / B.A / B.Com">
+                        B.Sc / B.A / B.Com
+                      </option>
+                      <option value="M.Sc / M.A / M.Com">
+                        M.Sc / M.A / M.Com
+                      </option>
                       <option value="Ph.D">Ph.D</option>
                     </select>
                   </div>
@@ -1042,7 +1280,10 @@ export function RegisterPage({
                       placeholder="e.g. Mathematics, Physics, English"
                       value={teacherForm.subjectSpecialisation}
                       onChange={(e) =>
-                        setTeacherForm({ ...teacherForm, subjectSpecialisation: e.target.value })
+                        setTeacherForm({
+                          ...teacherForm,
+                          subjectSpecialisation: e.target.value,
+                        })
                       }
                       required
                     />
@@ -1054,7 +1295,10 @@ export function RegisterPage({
                       id="tr-experience"
                       value={teacherForm.teachingExperience}
                       onChange={(e) =>
-                        setTeacherForm({ ...teacherForm, teachingExperience: e.target.value })
+                        setTeacherForm({
+                          ...teacherForm,
+                          teachingExperience: e.target.value,
+                        })
                       }
                       required
                     >
@@ -1074,7 +1318,12 @@ export function RegisterPage({
                       maxLength={250}
                       placeholder="Tell us about yourself (max 250 characters)"
                       value={teacherForm.shortBio}
-                      onChange={(e) => setTeacherForm({ ...teacherForm, shortBio: e.target.value })}
+                      onChange={(e) =>
+                        setTeacherForm({
+                          ...teacherForm,
+                          shortBio: e.target.value,
+                        })
+                      }
                     />
                   </div>
                 </div>
@@ -1087,7 +1336,11 @@ export function RegisterPage({
                   >
                     ← Previous
                   </button>
-                  <button type="button" className="btn-cocoa" onClick={handleTeacherNext}>
+                  <button
+                    type="button"
+                    className="btn-cocoa"
+                    onClick={handleTeacherNext}
+                  >
                     Next: Account &amp; Verification →
                   </button>
                 </div>
@@ -1096,7 +1349,9 @@ export function RegisterPage({
 
             {teacherStep === 3 && (
               <>
-                <div className="form-section-title">📄 Document Verification &amp; Security</div>
+                <div className="form-section-title">
+                  📄 Document Verification &amp; Security
+                </div>
                 <div className="form-grid-2">
                   <div className="field full-span">
                     <label htmlFor="tr-doc">
@@ -1105,16 +1360,16 @@ export function RegisterPage({
                     <label className="upload-box" htmlFor="tr-doc">
                       {teacherForm.documentName
                         ? `Selected: ${teacherForm.documentName}`
-                        : 'Click to upload PDF, JPG, PNG (Max 5 MB)'}
+                        : "Click to upload PDF, JPG, PNG (Max 5 MB)"}
                       <input
                         id="tr-doc"
                         type="file"
                         accept=".pdf,image/png,image/jpeg"
-                        style={{ display: 'none' }}
+                        style={{ display: "none" }}
                         onChange={(e) =>
                           setTeacherForm({
                             ...teacherForm,
-                            documentName: e.target.files?.[0]?.name ?? '',
+                            documentName: e.target.files?.[0]?.name ?? "",
                           })
                         }
                       />
@@ -1126,19 +1381,26 @@ export function RegisterPage({
                     <div className="input-with-icon">
                       <input
                         id="tr-password"
-                        type={showTeacherPassword ? 'text' : 'password'}
-                        style={{ paddingLeft: '0.8rem' }}
+                        type={showTeacherPassword ? "text" : "password"}
+                        style={{ paddingLeft: "0.8rem" }}
                         placeholder="Minimum 8 characters"
                         value={teacherForm.password}
                         onChange={(e) =>
-                          setTeacherForm({ ...teacherForm, password: e.target.value })
+                          setTeacherForm({
+                            ...teacherForm,
+                            password: e.target.value,
+                          })
                         }
                         required
                       />
                       <button
                         type="button"
                         className="input-icon-right"
-                        aria-label={showTeacherPassword ? 'Hide password' : 'Show password'}
+                        aria-label={
+                          showTeacherPassword
+                            ? "Hide password"
+                            : "Show password"
+                        }
                         onClick={() => setShowTeacherPassword((prev) => !prev)}
                       >
                         <EyeIcon open={showTeacherPassword} />
@@ -1147,16 +1409,21 @@ export function RegisterPage({
                   </div>
 
                   <div className="field">
-                    <label htmlFor="tr-confirm-password">Confirm Password *</label>
+                    <label htmlFor="tr-confirm-password">
+                      Confirm Password *
+                    </label>
                     <div className="input-with-icon">
                       <input
                         id="tr-confirm-password"
-                        type={showTeacherConfirmPassword ? 'text' : 'password'}
-                        style={{ paddingLeft: '0.8rem' }}
+                        type={showTeacherConfirmPassword ? "text" : "password"}
+                        style={{ paddingLeft: "0.8rem" }}
                         placeholder="Re-enter password"
                         value={teacherForm.confirmPassword}
                         onChange={(e) =>
-                          setTeacherForm({ ...teacherForm, confirmPassword: e.target.value })
+                          setTeacherForm({
+                            ...teacherForm,
+                            confirmPassword: e.target.value,
+                          })
                         }
                         required
                       />
@@ -1164,9 +1431,13 @@ export function RegisterPage({
                         type="button"
                         className="input-icon-right"
                         aria-label={
-                          showTeacherConfirmPassword ? 'Hide confirm password' : 'Show confirm password'
+                          showTeacherConfirmPassword
+                            ? "Hide confirm password"
+                            : "Show confirm password"
                         }
-                        onClick={() => setShowTeacherConfirmPassword((prev) => !prev)}
+                        onClick={() =>
+                          setShowTeacherConfirmPassword((prev) => !prev)
+                        }
                       >
                         <EyeIcon open={showTeacherConfirmPassword} />
                       </button>
@@ -1179,13 +1450,17 @@ export function RegisterPage({
                     type="checkbox"
                     checked={teacherForm.agreeTerms}
                     onChange={(e) =>
-                      setTeacherForm({ ...teacherForm, agreeTerms: e.target.checked })
+                      setTeacherForm({
+                        ...teacherForm,
+                        agreeTerms: e.target.checked,
+                      })
                     }
                     required
                   />
                   <span>
-                    I agree to the Terms &amp; Conditions and Privacy Policy, and confirm that I am
-                    a verified teacher of the mentioned school. *
+                    I agree to the Terms &amp; Conditions and Privacy Policy,
+                    and confirm that I am a verified teacher of the mentioned
+                    school. *
                   </span>
                 </label>
 
@@ -1205,12 +1480,18 @@ export function RegisterPage({
             )}
           </form>
 
-          <div style={{ marginTop: '1.25rem', textAlign: 'center', fontSize: '0.92rem' }}>
-            Already have an account?{' '}
+          <div
+            style={{
+              marginTop: "1.25rem",
+              textAlign: "center",
+              fontSize: "0.92rem",
+            }}
+          >
+            Already have an account?{" "}
             <button
               type="button"
               className="nav-btn"
-              style={{ color: 'var(--primary)', fontWeight: 600 }}
+              style={{ color: "var(--primary)", fontWeight: 600 }}
               onClick={onNavigateSignIn}
             >
               Login

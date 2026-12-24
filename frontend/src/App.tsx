@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
-import { Navbar } from './components/Navbar';
 import { HomePage } from './pages/HomePage';
 import { RegisterPage } from './pages/RegisterPage';
 import { SignInPage } from './pages/SignInPage';
 import { StudentDashboardPage } from './pages/StudentDashboardPage';
 import { TeacherDashboardPage } from './pages/TeacherDashboardPage';
+import { SuperAdminLoginPage } from './pages/SuperAdminLoginPage';
+import { SuperAdminDashboardPage } from './pages/SuperAdminDashboardPage';
 import './App.css';
 
 type Page =
@@ -15,7 +16,9 @@ type Page =
   | 'register-student'
   | 'register-teacher'
   | 'dashboard-student'
-  | 'dashboard-teacher';
+  | 'dashboard-teacher'
+  | 'super-admin-login'
+  | 'super-admin-dashboard';
 
 interface AuthUserSession {
   name: string;
@@ -37,6 +40,32 @@ function getPageFromPath(pathname: string): Page {
   if (pathname === '/dashboard/student/social-feed') return 'dashboard-student';
   if (pathname === '/dashboard/student/myprofile') return 'dashboard-student';
   if (pathname === '/dashboard/student') return 'dashboard-student';
+  if (pathname === '/super-admin/dashboard/Settings') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/role&permission-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/support-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/analytics&reports') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/payment-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/subscription-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/safety-security') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/report-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/notification-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/special-experiences') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/leaderboard-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/talent-passport-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/learning-hub-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/event-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/competition-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/community-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/social-feed-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/content-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/organiser-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/parent-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/school-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/teacher-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/student-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard/user-management') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/dashboard') return 'super-admin-dashboard';
+  if (pathname === '/super-admin/login') return 'super-admin-login';
   if (pathname === '/dashboard/teacher') return 'dashboard-teacher';
   if (pathname === '/register/student') return 'register-student';
   if (pathname === '/register/teacher') return 'register-teacher';
@@ -47,6 +76,8 @@ function getPageFromPath(pathname: string): Page {
 
 function getPathFromPage(page: Page): string {
   if (page === 'dashboard-student') return '/dashboard/student';
+  if (page === 'super-admin-dashboard') return '/super-admin/dashboard';
+  if (page === 'super-admin-login') return '/super-admin/login';
   if (page === 'dashboard-teacher') return '/dashboard/teacher';
   if (page === 'register-student') return '/register/student';
   if (page === 'register-teacher') return '/register/teacher';
@@ -57,6 +88,24 @@ function getPathFromPage(page: Page): string {
 
 function App() {
   const [page, setPage] = useState<Page>(() => getPageFromPath(window.location.pathname));
+  const [superAdminSession, setSuperAdminSession] = useState<{
+    username: string;
+    role: 'SUPER_ADMIN';
+  } | null>(() => {
+    try {
+      const raw =
+        localStorage.getItem('skiilskuul_super_admin_session') ??
+        sessionStorage.getItem('skiilskuul_super_admin_session');
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as { username?: string; role?: string };
+      if (parsed.role === 'SUPER_ADMIN' && parsed.username) {
+        return { username: parsed.username, role: 'SUPER_ADMIN' };
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  });
   const [sessionUser, setSessionUser] = useState<AuthUserSession | null>(null);
   const [registeredUsers, setRegisteredUsers] = useState<
     Array<{ name: string; email: string; password: string; role: 'STUDENT' | 'TEACHER' }>
@@ -93,12 +142,6 @@ function App() {
 
   return (
     <div className="sk-app-shell">
-      {page !== 'home' &&
-        page !== 'dashboard-student' &&
-        page !== 'dashboard-teacher' && (
-          <Navbar currentPage="home" onNavigate={(next) => navigate(next)} />
-        )}
-
       <main className="main-content">
         {page === 'home' && (
           <HomePage
@@ -198,11 +241,109 @@ function App() {
             }}
           />
         )}
+        {page === 'super-admin-login' && (
+          <SuperAdminLoginPage
+            onLoginSuccess={(adminSession) => {
+              setSuperAdminSession(adminSession);
+              navigate('super-admin-dashboard');
+            }}
+          />
+        )}
+        {page === 'super-admin-dashboard' &&
+          (superAdminSession?.role === 'SUPER_ADMIN' ? (
+            <SuperAdminDashboardPage
+              username={superAdminSession.username}
+              initialNav={
+                window.location.pathname === '/super-admin/dashboard/user-management'
+                  ? 'User Management'
+                  : window.location.pathname === '/super-admin/dashboard/student-management'
+                    ? 'Student Management'
+                    : window.location.pathname === '/super-admin/dashboard/teacher-management'
+                      ? 'Teacher Management'
+                      : window.location.pathname === '/super-admin/dashboard/school-management'
+                        ? 'School Management'
+                        : window.location.pathname === '/super-admin/dashboard/parent-management'
+                          ? 'Parent Management'
+                          : window.location.pathname === '/super-admin/dashboard/organiser-management'
+                            ? 'Organiser Management'
+                            : window.location.pathname === '/super-admin/dashboard/content-management'
+                              ? 'Content Management'
+                              : window.location.pathname ===
+                                  '/super-admin/dashboard/social-feed-management'
+                                ? 'Social Feed Management'
+                                : window.location.pathname ===
+                                    '/super-admin/dashboard/community-management'
+                                  ? 'Community Management'
+                                  : window.location.pathname ===
+                                      '/super-admin/dashboard/competition-management'
+                                    ? 'Competition Management'
+                                    : window.location.pathname ===
+                                        '/super-admin/dashboard/event-management'
+                                      ? 'Event Management'
+                                      : window.location.pathname ===
+                                          '/super-admin/dashboard/learning-hub-management'
+                                        ? 'Learning Hub Management'
+                                        : window.location.pathname ===
+                                            '/super-admin/dashboard/talent-passport-management'
+                                          ? 'Talent Passport'
+                                          : window.location.pathname ===
+                                              '/super-admin/dashboard/leaderboard-management'
+                                            ? 'Leaderboard Management'
+                                            : window.location.pathname ===
+                                                '/super-admin/dashboard/special-experiences'
+                                              ? 'Special Experiences'
+                                              : window.location.pathname ===
+                                                  '/super-admin/dashboard/notification-management'
+                                                ? 'Notification Management'
+                                                : window.location.pathname ===
+                                                    '/super-admin/dashboard/report-management'
+                                                  ? 'Report Management'
+                                                  : window.location.pathname ===
+                                                      '/super-admin/dashboard/safety-security'
+                                                    ? 'Safety & Security'
+                                                    : window.location.pathname ===
+                                                        '/super-admin/dashboard/subscription-management'
+                                                      ? 'Subscription Management'
+                                                      : window.location.pathname ===
+                                                          '/super-admin/dashboard/payment-management'
+                                                        ? 'Payment Management'
+                                                        : window.location.pathname ===
+                                                            '/super-admin/dashboard/analytics&reports'
+                                                          ? 'Analytics & Reports'
+                                                          : window.location.pathname ===
+                                                              '/super-admin/dashboard/support-management'
+                                                            ? 'Support Management'
+                                                            : window.location.pathname ===
+                                                                '/super-admin/dashboard/role&permission-management'
+                                                              ? 'Role & Permission'
+                                                              : window.location.pathname ===
+                                                                  '/super-admin/dashboard/Settings'
+                                                                ? 'Platform Settings'
+                                                                : 'Dashboard'
+              }
+              onNavigatePath={(nextPath) => {
+                if (window.location.pathname !== nextPath) {
+                  window.history.pushState({}, '', nextPath);
+                }
+              }}
+              onLogout={() => {
+                localStorage.removeItem('skiilskuul_super_admin_session');
+                sessionStorage.removeItem('skiilskuul_super_admin_session');
+                setSuperAdminSession(null);
+                navigate('super-admin-login');
+              }}
+            />
+          ) : (
+            <SuperAdminLoginPage
+              onLoginSuccess={(adminSession) => {
+                setSuperAdminSession(adminSession);
+                navigate('super-admin-dashboard');
+              }}
+            />
+          ))}
       </main>
 
-      {page !== 'home' &&
-        page !== 'dashboard-student' &&
-        page !== 'dashboard-teacher' && <Footer onNavigate={(next) => navigate(next)} />}
+      {page === 'home' && <Footer onNavigate={(next) => navigate(next)} />}
     </div>
   );
 }
