@@ -147,8 +147,8 @@ export function HomePage({ onNavigateSignIn, onNavigateRegister }: HomePageProps
   return (
     <div className="lg-page">
       {/* 1. Top Navigation Bar */}
-      <header className="lg-topbar">
-        <nav className="lg-nav-links" aria-label="Primary">
+      <header className="lg-topbar" style={{ flexWrap: 'nowrap', whiteSpace: 'nowrap' }}>
+        <nav className="lg-nav-links" aria-label="Primary" style={{ flexWrap: 'nowrap', whiteSpace: 'nowrap' }}>
           <a href="#top" className="lg-nav-link">Home</a>
           <a href="#explore" className="lg-nav-link">Explore</a>
           <a href="#learning-hub" className="lg-nav-link">Learning Hub</a>
@@ -156,11 +156,16 @@ export function HomePage({ onNavigateSignIn, onNavigateRegister }: HomePageProps
           <a href="#community" className="lg-nav-link">Community</a>
           <a href="#leaderboard" className="lg-nav-link">Leaderboard</a>
         </nav>
-        <div className="lg-topbar-right">
+        <div className="lg-topbar-right" style={{ flexShrink: 0, whiteSpace: 'nowrap' }}>
           <button type="button" className="lg-login-link" onClick={onNavigateSignIn}>
             Login
           </button>
-          <button type="button" className="lg-pill-purple" onClick={onNavigateRegister}>
+          <button
+            type="button"
+            className="lg-pill-purple"
+            style={{ whiteSpace: 'nowrap' }}
+            onClick={onNavigateRegister}
+          >
             Join Now
           </button>
         </div>
